@@ -1,0 +1,5 @@
+# Scene 2, 4 December 2026. Run on all four connections.
+# v1 and v2 main 0 (5.7 s, 2.5 s); v1 scholarly 46,016,260 (1.4 s); v2 scholarly 46,016,271 (2.5 s). Times as seen in gdotv.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT (COUNT(*) AS ?articles) WHERE { ?article wdt:P31 wd:Q13442814 }

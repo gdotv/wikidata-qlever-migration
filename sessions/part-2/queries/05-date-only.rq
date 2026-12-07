@@ -1,0 +1,15 @@
+# Scene 5, 4 December 2026. The filter as given in the prompt.
+# WDQS v1 main: 1 row, Albert Einstein (Q937), 15.3 s as seen. WDQS v2 main: 0 rows, 2.5 s, no error,
+# response meta "warnings": [].
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?person ?personLabel ?born WHERE {
+  ?person wdt:P106 wd:Q169470 ;
+          wdt:P569 ?born .
+  FILTER(?born = "1879-03-14"^^xsd:dateTime)
+  OPTIONAL { ?person rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?person rdfs:label ?mul FILTER(LANG(?mul) = "mul") }
+  BIND(COALESCE(?en, ?mul) AS ?personLabel)
+}

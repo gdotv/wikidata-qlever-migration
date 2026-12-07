@@ -1,0 +1,1 @@
+{"errorType":"federation_error","message":"Endpoint http://wikiba.se/ontology#around is not allowed for query federation.","details":{"rejectedEndpoint":"http://wikiba.se/ontology#around"}}

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Local configuration (WQM_CONTACT and anything else personal)
+.env
+.env.*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Scratch output. Results under results/ are versioned on purpose: they are the published data.
+*.tmp
+results/**/*.partial.jsonl

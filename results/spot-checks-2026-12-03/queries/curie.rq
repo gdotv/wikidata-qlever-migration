@@ -1,0 +1,6 @@
+SELECT ?source ?sourceLabel ?edge ?target ?targetLabel WHERE {
+  { BIND(wd:Q7186 AS ?source) ?source wdt:P184 ?target . BIND("doctoral advisor" AS ?edge) }
+  UNION { BIND(wd:Q7186 AS ?source) ?source wdt:P185 ?target . BIND("doctoral student" AS ?edge) }
+  UNION { wd:Q7186 wdt:P185 ?source . ?source wdt:P185 ?target . BIND("doctoral student" AS ?edge) }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
+}

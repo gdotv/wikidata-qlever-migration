@@ -1,0 +1,15 @@
+# Scene 7, 4 December 2026. WDQS v2 main (QLever). Drawn as a gdotv graph view: 23 vertices, 21 edges.
+# A SELECT returning source/edge/target drew vertices but no edges in gdotv; this CONSTRUCT drew the graph.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+CONSTRUCT {
+  wd:Q20950365 wdt:P527 ?part .
+  wd:Q20950365 wdt:P1547 ?software .
+  ?engine wdt:P178 ?developer .
+  ?engine wdt:P277 ?language .
+} WHERE {
+  { wd:Q20950365 wdt:P527 ?part }
+  UNION { wd:Q20950365 wdt:P1547 ?software }
+  UNION { VALUES ?engine { wd:Q20127748 wd:Q111016295 } ?engine wdt:P178 ?developer }
+  UNION { VALUES ?engine { wd:Q20127748 wd:Q111016295 } ?engine wdt:P277 ?language }
+}

@@ -1,0 +1,12 @@
+# Scene 7, 4 December 2026. WDQS v2 main (QLever). Kept as a planner trap: HTTP 500,
+# "Tried to allocate 72.6 GB, but only 62.4 GB were available".
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?source ?edge ?target WHERE {
+  VALUES (?source ?edge) {
+    (wd:Q20950365 wdt:P527) (wd:Q20950365 wdt:P1547)
+    (wd:Q20127748 wdt:P178) (wd:Q111016295 wdt:P178)
+    (wd:Q20127748 wdt:P277) (wd:Q111016295 wdt:P277)
+  }
+  ?source ?edge ?target .
+}

@@ -1,0 +1,2 @@
+PREFIX schema: <http://schema.org/>
+SELECT ?modified (NOW() AS ?now) (NOW() - ?modified AS ?lag) WHERE { <http://www.wikidata.org> schema:dateModified ?modified }

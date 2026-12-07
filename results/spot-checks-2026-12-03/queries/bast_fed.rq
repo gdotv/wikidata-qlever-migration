@@ -1,0 +1,6 @@
+SELECT ?coauthor ?name (COUNT(DISTINCT ?work) AS ?papers) WHERE {
+  ?work wdt:P50 wd:Q18642047 ; wdt:P50 ?coauthor . FILTER(?coauthor != wd:Q18642047)
+  SERVICE <https://query-next.wikidata.org/sparql> {
+    ?coauthor rdfs:label ?name . FILTER(LANG(?name) IN ("en", "mul"))
+  }
+} GROUP BY ?coauthor ?name ORDER BY DESC(?papers) LIMIT 15

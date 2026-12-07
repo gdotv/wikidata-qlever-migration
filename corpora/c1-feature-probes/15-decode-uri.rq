@@ -1,0 +1,5 @@
+#+ feature: wikibase:decodeUri
+#+ expect: unknown
+#+ graph: main
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT (wikibase:decodeUri("Jos%C3%A9_Saramago") AS ?decoded) WHERE {}

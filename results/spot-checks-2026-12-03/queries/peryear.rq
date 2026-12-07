@@ -1,0 +1,4 @@
+SELECT ?year (COUNT(?w) AS ?articles) WHERE {
+  ?w wdt:P31 wd:Q13442814 ; wdt:P577 ?date .
+  BIND(YEAR(?date) AS ?year) FILTER(?year >= 1995 && ?year <= 2026)
+} GROUP BY ?year ORDER BY ?year

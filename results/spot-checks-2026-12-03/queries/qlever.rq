@@ -1,0 +1,4 @@
+SELECT ?item ?itemLabel ?lang WHERE {
+  ?item rdfs:label ?l . FILTER(STR(?l) = "QLever") BIND(LANG(?l) AS ?lang)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "mul,en". }
+}

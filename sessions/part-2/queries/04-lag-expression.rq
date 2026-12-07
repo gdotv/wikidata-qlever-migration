@@ -1,0 +1,4 @@
+# Scene 4, 4 December 2026, 17:17 UTC. Run on WDQS v1 main and WDQS v2 main.
+# v1: ?lag = "0.011134259259259259"^^xsd:double (days; 962 s). v2: ?lag = "PT42.552S"^^xsd:dayTimeDuration.
+PREFIX schema: <http://schema.org/>
+SELECT ?modified (NOW() - ?modified AS ?lag) WHERE { <http://www.wikidata.org> schema:dateModified ?modified }

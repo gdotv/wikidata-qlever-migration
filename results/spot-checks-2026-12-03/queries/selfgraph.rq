@@ -1,0 +1,5 @@
+SELECT ?source ?sourceLabel ?edge ?target ?targetLabel WHERE {
+  VALUES (?source ?pd) { (wd:Q20950365 wdt:P527) (wd:Q20950365 wdt:P1547) (wd:Q20127748 wdt:P178) (wd:Q111016295 wdt:P178) (wd:Q111016295 wdt:P277) (wd:Q20127748 wdt:P277) }
+  ?source ?pd ?target . ?prop wikibase:directClaim ?pd . ?prop rdfs:label ?edge . FILTER(LANG(?edge) = "en")
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
+}

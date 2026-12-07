@@ -1,0 +1,5 @@
+SELECT ?item ?name ?desc WHERE {
+  VALUES ?name { "QLever"@en "QLever"@mul "Hannah Bast"@en "Hannah Bast"@mul "Egon Willighagen"@en "Egon Willighagen"@mul }
+  ?item rdfs:label ?name .
+  OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wqm"
+version = "0.1.0"
+description = "A polite measurement harness comparing the Wikidata Query Service on Blazegraph (v1) and QLever (v2)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []  # standard library only, so the harness runs anywhere Python does
+
+[project.scripts]
+wqm = "wqm.cli:main"
+
+[tool.setuptools]
+packages = ["wqm"]

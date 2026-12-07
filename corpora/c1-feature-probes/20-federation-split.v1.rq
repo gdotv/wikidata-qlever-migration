@@ -1,0 +1,15 @@
+#+ feature: federation across the split (main graph to scholarly graph)
+#+ expect: works
+#+ graph: main
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+PREFIX wdsubgraph: <https://query.wikidata.org/subgraph/>
+SELECT (COUNT(DISTINCT ?work) AS ?papers) WHERE {
+  SERVICE wdsubgraph:scholarly_articles {
+    ?work wdt:P50 wd:Q18642047 .
+  }
+}

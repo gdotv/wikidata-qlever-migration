@@ -1,0 +1,1 @@
+SELECT ?place WHERE { SERVICE wikibase:around { ?place wdt:P625 ?loc . bd:serviceParam wikibase:center "Point(13.3777 52.5163)"^^geo:wktLiteral . bd:serviceParam wikibase:radius "0.3" . } } LIMIT 3

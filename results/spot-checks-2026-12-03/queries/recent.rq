@@ -1,0 +1,1 @@
+SELECT ?item ?modified WHERE { ?item schema:dateModified ?modified . FILTER(?modified > NOW() - "PT10M"^^xsd:dayTimeDuration) } ORDER BY DESC(?modified) LIMIT 20

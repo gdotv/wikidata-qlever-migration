@@ -1,0 +1,12 @@
+# Scene 3, 4 December 2026.
+# WDQS v2 main (QLever): 15 rows, 3.7 s as seen in gdotv; humans 13,822,499.
+# WDQS v1 main (Blazegraph), sent once: "The operation timed out." No rows.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?classLabel ?instances ?class WHERE {
+  { SELECT ?class (COUNT(?item) AS ?instances) WHERE { ?item wdt:P31 ?class }
+    GROUP BY ?class ORDER BY DESC(?instances) LIMIT 15 }
+  OPTIONAL { ?class rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?class rdfs:label ?mul FILTER(LANG(?mul) = "mul") }
+  BIND(COALESCE(?en, ?mul, STR(?class)) AS ?classLabel)
+} ORDER BY DESC(?instances)

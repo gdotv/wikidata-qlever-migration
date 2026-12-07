@@ -1,0 +1,11 @@
+# Scene 5, 4 December 2026. The rewrite: full xsd:dateTime lexical form.
+# WDQS v2 main: 1 row (Q937), 1.9 s as seen. WDQS v1 main: 1 row (Q937), 56.0 s as seen.
+# With the two OPTIONAL label lookups of 05-date-only.rq added, it timed out on both services.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?person ?born WHERE {
+  ?person wdt:P106 wd:Q169470 ;
+          wdt:P569 ?born .
+  FILTER(?born = "1879-03-14T00:00:00Z"^^xsd:dateTime)
+}

@@ -1,0 +1,16 @@
+#+ feature: bd:sample
+#+ expect: loud_error
+#+ graph: main
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+SELECT ?human WHERE {
+  SERVICE bd:sample {
+    ?human wdt:P31 wd:Q5 .
+    bd:serviceParam bd:sample.limit 100 .
+    bd:serviceParam bd:sample.sampleType "RANDOM" .
+  }
+}

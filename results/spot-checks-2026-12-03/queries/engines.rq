@@ -1,0 +1,7 @@
+SELECT ?item ?itemLabel ?p ?pLabel ?o ?oLabel WHERE {
+  VALUES ?item { wd:Q20127748 wd:Q20950365 }
+  ?item ?pd ?o . ?p wikibase:directClaim ?pd .
+  FILTER(?pd NOT IN (wdt:P856, wdt:P348))
+  FILTER(isIRI(?o) && STRSTARTS(STR(?o), "http://www.wikidata.org/entity/Q"))
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }
+}

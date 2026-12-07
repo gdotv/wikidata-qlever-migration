@@ -1,0 +1,4 @@
+SELECT ?work ?workLabel ?coauthor ?coauthorLabel WHERE {
+  ?work wdt:P50 wd:Q18642047 ; wdt:P50 ?coauthor . FILTER(?coauthor != wd:Q18642047)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
+} LIMIT 40

@@ -1,0 +1,8 @@
+#+ feature: sentinel, scholarly graph lookup
+#+ graph: scholarly
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT (COUNT(?work) AS ?n) WHERE { ?work wdt:P50 wd:Q18642047 }

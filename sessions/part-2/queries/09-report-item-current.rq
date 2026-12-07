@@ -1,0 +1,8 @@
+# Scene 9, 4 December 2026. Saved as the draft report "Is this item current on this service?" on WDQS v1 main
+# and WDQS v2 main. Parameter: item (IRI, default http://www.wikidata.org/entity/Q42).
+# Five items edited 22:25 to 22:33 UTC, checked 22:34 to 22:44: v2 current for 5 of 5, v1 for 3 of 5.
+PREFIX schema: <http://schema.org/>
+SELECT ?revision ?modified WHERE {
+  $item schema:version ?revision ;
+        schema:dateModified ?modified .
+}

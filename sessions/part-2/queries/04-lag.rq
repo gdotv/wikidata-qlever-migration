@@ -1,0 +1,4 @@
+# Scene 4, 4 December 2026, 17:16 UTC. Run on all four connections.
+# Lag = server NOW() minus dateModified: v1 main 1,491 s; v2 main 16.6 s; v1 scholarly 2 s; v2 scholarly 27.1 s.
+PREFIX schema: <http://schema.org/>
+SELECT ?modified (NOW() AS ?now) WHERE { <http://www.wikidata.org> schema:dateModified ?modified }

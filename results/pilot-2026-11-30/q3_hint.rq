@@ -1,0 +1,1 @@
+SELECT ?item WHERE { hint:Query hint:optimizer "None" . ?item wdt:P31 wd:Q146 } ORDER BY ?item LIMIT 3

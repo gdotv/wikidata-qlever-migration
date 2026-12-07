@@ -1,0 +1,13 @@
+#+ feature: labels in the mul language code
+#+ expect: works
+#+ graph: main
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?item ?lang WHERE {
+  VALUES ?name { "Hannah Bast"@en "Hannah Bast"@mul }
+  ?item rdfs:label ?name .
+  BIND(LANG(?name) AS ?lang)
+}

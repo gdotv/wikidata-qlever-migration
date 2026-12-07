@@ -1,0 +1,4 @@
+SELECT ?language ?languageLabel ?lexemes WHERE {
+  { SELECT ?language (COUNT(?l) AS ?lexemes) WHERE { ?l a ontolex:LexicalEntry ; dct:language ?language } GROUP BY ?language ORDER BY DESC(?lexemes) LIMIT 10 }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
+} ORDER BY DESC(?lexemes)

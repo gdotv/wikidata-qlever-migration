@@ -1,0 +1,17 @@
+#+ feature: wikibase:box
+#+ expect: loud_error
+#+ graph: main
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?place WHERE {
+  SERVICE wikibase:box {
+    ?place wdt:P625 ?location .
+    bd:serviceParam wikibase:cornerSouthWest "Point(13.375 52.514)"^^geo:wktLiteral ;
+                    wikibase:cornerNorthEast "Point(13.380 52.518)"^^geo:wktLiteral .
+  }
+} ORDER BY ?place LIMIT 50

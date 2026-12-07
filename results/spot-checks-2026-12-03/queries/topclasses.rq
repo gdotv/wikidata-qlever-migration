@@ -1,0 +1,4 @@
+SELECT ?class ?classLabel ?n WHERE {
+  { SELECT ?class (COUNT(?item) AS ?n) WHERE { ?item wdt:P31 ?class } GROUP BY ?class ORDER BY DESC(?n) LIMIT 15 }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
+} ORDER BY DESC(?n)

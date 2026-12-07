@@ -1,0 +1,1 @@
+SELECT ?m WHERE { <http://www.wikidata.org> schema:dateModified ?m }

@@ -1,0 +1,7 @@
+#+ feature: NOW() minus a date (result type)
+#+ expect: silent_difference
+#+ graph: main
+PREFIX schema: <http://schema.org/>
+SELECT (NOW() - ?modified AS ?lag) WHERE {
+  <http://www.wikidata.org> schema:dateModified ?modified .
+}

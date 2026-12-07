@@ -1,0 +1,14 @@
+#+ feature: named subquery (WITH ... AS %name, INCLUDE)
+#+ expect: proxy
+#+ graph: main
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?cat ?name
+WITH { SELECT ?cat WHERE { ?cat wdt:P31 wd:Q146 } } AS %cats
+WHERE {
+  INCLUDE %cats
+  ?cat rdfs:label ?name . FILTER(LANG(?name) = "en")
+}

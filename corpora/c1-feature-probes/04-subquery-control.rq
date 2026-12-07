@@ -1,0 +1,12 @@
+#+ feature: named subquery, standard control
+#+ expect: works
+#+ graph: main
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?cat ?name WHERE {
+  { SELECT ?cat WHERE { ?cat wdt:P31 wd:Q146 } }
+  ?cat rdfs:label ?name . FILTER(LANG(?name) = "en")
+}

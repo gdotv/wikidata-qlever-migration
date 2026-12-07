@@ -1,0 +1,14 @@
+#+ feature: date-only lexical form in an xsd:dateTime literal
+#+ expect: silent_difference
+#+ graph: main
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?person WHERE {
+  ?person wdt:P569 ?born ;
+          wdt:P31 wd:Q5 ;
+          wdt:P106 wd:Q169470 .
+  FILTER(?born = "1879-03-14"^^xsd:dateTime)
+}
